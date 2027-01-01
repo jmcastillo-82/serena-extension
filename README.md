@@ -37,7 +37,7 @@ El código es **compartido** y se empaqueta por objetivo desde la misma base:
 | Navegador | Objetivo de build | Estado |
 | --- | --- | --- |
 | Firefox (MV3) | `dist/firefox` / `.zip` (y `.xpi` firmado por AMO) | Estable. Publicación personal no listada en AMO; preparada para publicación abierta. |
-| Chrome / Chromium (MV3) | `dist/chrome` / `.zip` | Variante preparada y empaquetable con manifiesto propio y adaptador `browser`/`chrome`. Pendiente de validación de publicación en Chrome Web Store. |
+| Chrome / Chromium (MV3) | `dist/chrome` / `.zip` | Variante implementada y probada en Chrome 159 (carga sin empaquetar, override de nueva pestaña, nombre y clima OK). De momento no se sube a Chrome Web Store. |
 | Otros (Edge, Safari…) | Añadir `manifests/<objetivo>.json` | Estructura lista para incorporarlos con un overlay mínimo. |
 
 ## Instalación
@@ -46,10 +46,10 @@ El código es **compartido** y se empaqueta por objetivo desde la misma base:
 1. Descarga el `.zip` de la versión de Firefox desde [GitHub Releases](https://github.com/jmcastillo-82/serena-extension/releases) (o súbelo a tu propia cuenta de addons.mozilla.org en modo *auto-distribución / unlisted* para que Mozilla lo firme en un `.xpi` instalable permanentemente).
 2. Para desarrollo local sin firma: `about:debugging` → **Este Firefox** → **Cargar complemento temporal…** y selecciona `dist/firefox/manifest.json`.
 
-### Chrome / Chromium (desarrollo local)
+### Chrome / Chromium (desarrollo local, sin publicar)
 1. Ejecuta `npm run build:chrome`.
-2. Abre `chrome://extensions`, activa **Modo de desarrollador** y pulsa **Cargar descomprimida**.
-3. Selecciona la carpeta `dist/chrome`.
+2. Abre `chrome://extensions`, activa **Modo de desarrollador** (esquina superior derecha) y pulsa **Cargar descomprimida** (*Load unpacked*).
+3. Selecciona la carpeta `dist/chrome` (o abre `chrome://newtab` tras conceder el permiso de reemplazar la página de nueva pestaña). También tienes el paquete `dist/serena-chrome-1.1.0.zip` listo para cuando en el futuro quieras publicarlo en Chrome Web Store.
 
 ### Configurar fotos de Unsplash
 La API oficial de Unsplash (gratuita) requiere una clave propia del usuario:

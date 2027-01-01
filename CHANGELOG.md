@@ -9,7 +9,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 ### Añadido
 - **Saludo personalizado con nombre**: la extensión pregunta el nombre una única vez en la primera ejecución (modal centrado con opción «Saludar sin nombre») y saluda en formato `Buenos días Juan Manuel` (sin coma).
 - Campo **Tu nombre** en la parte superior del panel de ajustes para cambiarlo o borrarlo en cualquier momento; se guarda en `storage.sync` y nunca se transmite a Unsplash ni a Open-Meteo.
-- Nueva estructura de repositorio **multi-navegador** (`src/` compartido, overlays en `manifests/`, documentación web en `docs/`), script `scripts/build.mjs` con empaquetado `.zip` nativo sin dependencias externas y variante `chrome` empaquetable.
+- Nueva estructura de repositorio **multi-navegador** (`src/` compartido, overlays en `manifests/`, documentación web en `docs/`), script `scripts/build.mjs` con empaquetado `.zip` nativo sin dependencias externas y variante `chrome` empaquetable **implementada y probada en Chrome 159** (override de nueva pestaña, nombre personalizado y panel de tiempo verificados).
 - Configuración de GitHub: CI con tests + `web-ext lint` + artefactos, workflow automático de GitHub Releases por etiquetas `v*`, Dependabot semanal y plantillas de issues.
 - Licencia MIT, política de privacidad bilingüe (`PRIVACY.md` y `docs/privacy.html` lista para GitHub Pages) y `CONTRIBUTING.md`.
 

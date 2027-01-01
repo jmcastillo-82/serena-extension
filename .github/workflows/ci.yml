@@ -14,7 +14,10 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # El repositorio usa formato SHA-256; se descarga el tarball HTTPS de GitHub
+      # en lugar de actions/checkout para evitar incompatibilidades de formato.
+      - name: Descargar código del repositorio (tarball)
+        run: curl -fsSL "https://codeload.github.com/${{ github.repository }}/tar.gz/${{ github.sha }}" | tar -xz --strip-components=1
       - uses: actions/setup-node@v4
         with:
           node-version: 22
