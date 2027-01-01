@@ -99,7 +99,7 @@ serena-extension/
 
 ## Desarrollo
 
-Requisitos: **Node.js 22+** (usa `node --test` integrado, sin frameworks de test).
+Requisitos: **Node.js 22+** para desarrollo local (usa `node --test` integrado, sin frameworks de test); la CI de GitHub Actions y los workflows de Release ejecutan sobre **Node.js 24** con actions compiladas para Node 24.
 
 ```bash
 npm ci                # Instala devDependencies (web-ext para lint oficial)
