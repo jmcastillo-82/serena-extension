@@ -29,7 +29,7 @@ Gracias por tu interés en contribuir a **Serena**. Para mantener el proyecto co
 
 Trabajamos con **Trunk-Based Development**: solo existe la rama larga `main` (protegida). Nunca trabajes directamente sobre `main` local esperando hacer push.
 
-1. Crea una **rama corta** desde `main` recién actualizado (`feat/...`, `fix/...` o `chore/...`) y haz cambios pequeños y acotados. La rama debe durar lo mínimo posible (horas o un par de días como máximo).
+1. Crea una **rama corta** desde `main` recién actualizado (`feat/...`, `fix/...`, `refactor/...`, `docs/...` o `chore/...`) y haz cambios pequeños y acotados. Usa `refactor/...` para reorganización interna sin cambio de comportamiento (con tests existentes en verde). La rama debe durar lo mínimo posible (horas o un par de días como máximo).
 2. Asegúrate de que **`npm run check`** pasa (tests y `web-ext lint` sin errores ni warnings).
 3. Añade una entrada breve en `CHANGELOG.md` (en `[Unreleased]` o en la versión correspondiente).
 4. Abre **Pull Request** hacia `main` desde GitHub. El check de CI **`verify`** debe terminar en `success`.

@@ -114,7 +114,7 @@ npm run build:chrome  # Solo Chrome
 
 ## Flujo de trabajo (Trunk-Based) y releases automáticas
 
-Trabajamos con **Trunk-Based Development**: `main` es la única rama larga y protegida, y cada cambio se hace en una **rama corta** (`feat/...`, `fix/...`, `chore/...`) que entra por **Pull Request** cuando CI (`verify`) pasa, con *Squash and merge*. Las ramas se borran tras fusionarse.
+Trabajamos con **Trunk-Based Development**: `main` es la única rama larga y protegida, y cada cambio se hace en una **rama corta** (`feat/...`, `fix/...`, `refactor/...`, `docs/...`, `chore/...`) que entra por **Pull Request** cuando CI (`verify`) pasa, con *Squash and merge*. Las ramas se borran tras fusionarse.
 
 Cada versión publicada lleva su **tag `vX.Y.Z`** sobre un commit de `main`, coincidiendo con `package.json`. Para publicar una versión respetando `main` protegida:
 
