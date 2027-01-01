@@ -13,6 +13,6 @@
     "check": "npm test && npm run lint"
   },
   "devDependencies": {
-    "web-ext": "^8.0.0"
+    "web-ext": "^10.10.0"
   }
 }
