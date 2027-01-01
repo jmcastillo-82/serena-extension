@@ -25,12 +25,18 @@ Gracias por tu interés en contribuir a **Serena**. Para mantener el proyecto co
 - `tests/`: tests unitarios con `node --test`. Añade tests para cualquier nueva lógica pura (fechas, formato, clientes con mocks, manifests). No añadimos frameworks de test pesados si se puede resolver con Node integrado.
 - `docs/privacy.html`: si cambias los datos que se guardan o se envían, **actualiza también `PRIVACY.md` y `docs/privacy.html`** en el mismo PR.
 
-## Proceso de Pull Request
+## Proceso de Pull Request (Trunk-Based Development)
 
-1. Crea una rama descriptiva desde `main` (`feat/...` o `fix/...`).
-2. Asegúrate de que `npm test` y `npm run lint` pasan sin errores ni warnings.
-3. Añade una entrada breve en `CHANGELOG.md` bajo la sección de cambios no publicados (o en la versión que corresponda).
-4. Explica en la PR qué cambia y confirma que no se añaden peticiones externas a nuevos dominios (si fuera estrictamente necesario un nuevo dominio, explícalo claramente: requiere actualizar `host_permissions`, `data_collection_permissions` y la política de privacidad).
+Trabajamos con **Trunk-Based Development**: solo existe la rama larga `main` (protegida). Nunca trabajes directamente sobre `main` local esperando hacer push.
+
+1. Crea una **rama corta** desde `main` recién actualizado (`feat/...`, `fix/...` o `chore/...`) y haz cambios pequeños y acotados. La rama debe durar lo mínimo posible (horas o un par de días como máximo).
+2. Asegúrate de que **`npm run check`** pasa (tests y `web-ext lint` sin errores ni warnings).
+3. Añade una entrada breve en `CHANGELOG.md` (en `[Unreleased]` o en la versión correspondiente).
+4. Abre **Pull Request** hacia `main` desde GitHub. El check de CI **`verify`** debe terminar en `success`.
+5. Fusiona con **Squash and merge** y borra la rama. Evita ramas de larga duración (no ramas `develop`, `release/x` eternas ni integración acumulada fuera de `main`).
+6. Las versiones se etiquetan en `main` tras el merge con el tag `vX.Y.Z` (detalles en la sección de releases del `README.md` y en `AGENTS.md`). No subas tags desde una rama que aún no se haya fusionado.
+
+Al describir la PR explica qué cambia y confirma que no se añaden peticiones externas a nuevos dominios (si fuera estrictamente necesario un nuevo dominio, explícalo claramente: requiere actualizar `host_permissions`, `data_collection_permissions` y la política de privacidad).
 
 ## Reportar fallos o proponer funciones
 

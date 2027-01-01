@@ -1,7 +1,9 @@
 # Serena
 
 [![CI](https://github.com/jmcastillo-82/serena-extension/actions/workflows/ci.yml/badge.svg)](https://github.com/jmcastillo-82/serena-extension/actions/workflows/ci.yml)
-[![Licencia: MIT](https://img.shields.io/badge/Licencia-MIT-green.svg)](LICENSE)
+[![Última release](https://img.shields.io/github/v/release/jmcastillo-82/serena-extension)](https://github.com/jmcastillo-82/serena-extension/releases)
+[![Licencia](https://img.shields.io/github/license/jmcastillo-82/serena-extension)](LICENSE)
+[![Último commit](https://img.shields.io/github/last-commit/jmcastillo-82/serena-extension/main)](https://github.com/jmcastillo-82/serena-extension/commits/main)
 
 **Serena** es una extensión de navegador minimalista inspirada en Momentum, construida con una prioridad absoluta: **privacidad real (cero recopilación por el desarrollador), control total del usuario y cero bloatware**.
 
@@ -110,12 +112,30 @@ npm run build:firefox # Solo Firefox
 npm run build:chrome  # Solo Chrome
 ```
 
-## Publicación y releases automáticas
+## Flujo de trabajo (Trunk-Based) y releases automáticas
 
-1. Actualiza `CHANGELOG.md` con los cambios de la nueva versión.
-2. Ejecuta `npm version patch` (o `minor` / `major`): sube la versión de `package.json` y crea el commit y el tag `vX.Y.Z` automáticamente (la versión del `manifest.json` generado se toma de `package.json`).
-3. Sube todo y el tag: `git push origin main --follow-tags`.
-4. El workflow **Release** se dispara con la etiqueta `v*`, verifica que el tag coincide con `package.json`, ejecuta tests y linter, construye los `.zip` de Firefox y Chrome y crea la **GitHub Release** con los archivos adjuntos.
+Trabajamos con **Trunk-Based Development**: `main` es la única rama larga y protegida, y cada cambio se hace en una **rama corta** (`feat/...`, `fix/...`, `chore/...`) que entra por **Pull Request** cuando CI (`verify`) pasa, con *Squash and merge*. Las ramas se borran tras fusionarse.
+
+Cada versión publicada lleva su **tag `vX.Y.Z`** sobre un commit de `main`, coincidiendo con `package.json`. Para publicar una versión respetando `main` protegida:
+
+1. Crea la rama de release `chore/release-X.Y.Z`.
+2. Sube la versión sin generar tag en la rama (`npm version X.Y.Z --no-git-tag-version`) y actualiza `CHANGELOG.md` con la fecha.
+3. Abre PR a `main`, espera a que el check `verify` esté en verde y haz *Squash and merge*.
+4. En tu `main` local actualizado (`git checkout main && git pull origin main`), crea y sube el tag anotado:
+   ```bash
+   git tag -a vX.Y.Z -m "Serena vX.Y.Z"
+   git push origin vX.Y.Z
+   ```
+5. El workflow **Release** se dispara con el tag `v*`, verifica que la etiqueta coincide con `package.json`, ejecuta tests y linter, construye los `.zip` de Firefox y Chrome y crea la **GitHub Release** con los archivos adjuntos (el badge dinámico de «Última release» del README se actualiza solo).
+
+### Protección de `main` (configuración en GitHub)
+
+Se activa en **Settings → Rules → Rulesets → New branch ruleset** (`Active`, destino `main`):
+- *Require a pull request before merging* (con **0** revisiones requeridas si el mantenedor es una sola persona para no bloquearse a sí mismo).
+- *Require status checks to pass before merging* → añadir el check **`verify`**.
+- Bloqueo de *force pushes* y de borrado de rama. En **Settings → General → Pull Requests**, recomendable dejar solo *Squash merging* y marcar *Automatically delete head branches*.
+
+Consulta [`AGENTS.md`](AGENTS.md) para las reglas detalladas de arquitectura, privacidad y flujo de trabajo.
 
 ### Publicación abierta en AMO (Firefox)
 Cuando se publique en el catálogo público de `addons.mozilla.org`:
