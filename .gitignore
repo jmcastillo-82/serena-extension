@@ -1,0 +1,6 @@
+node_modules/
+dist/
+web-ext-artifacts/
+/*.png
+*.log
+.DS_Store

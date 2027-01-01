@@ -1,0 +1,28 @@
+name: Reportar un fallo
+description: Algo no funciona como debería en Serena
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: browser
+    label: Navegador
+    options:
+      - Firefox
+      - Chrome / Chromium
+      - Otro
+    validations:
+      required: true
+  - type: input
+    id: version
+    label: Versión de Serena
+    placeholder: "1.1.0"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    label: ¿Qué ocurre y qué esperabas?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    label: Pasos para reproducirlo

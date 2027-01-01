@@ -1,0 +1,14 @@
+name: Proponer una mejora
+description: Sugiere una función manteniendo la filosofía minimalista y privada
+title: "[Propuesta] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    label: "¿Qué te gustaría que hiciera Serena?"
+    validations:
+      required: true
+  - type: textarea
+    id: privacy
+    label: "¿Cómo afecta a la privacidad o al minimalismo?"
+    description: "Recuerda: no aceptamos telemetría, rastreadores ni permisos innecesarios."
