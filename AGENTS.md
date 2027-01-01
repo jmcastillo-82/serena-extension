@@ -55,8 +55,9 @@ Extensión de nueva pestaña minimalista inspirada en Momentum. Pilares:
 En este proyecto se trabaja con **trunk-based development** con ramas de vida muy corta:
 
 - **`main` es la única rama larga y estable.** Está protegida en GitHub: no hacer commits ni pushes directos a `main` una vez activada la protección.
-- Para cada `feat`, `fix`, `docs` o `chore` se abre una rama corta desde `main` actualizado:
-  - `feat/<nombre-corto>`, `fix/<nombre-corto>`, `chore/<nombre-corto>`.
+- Para cada `feat`, `fix`, `refactor`, `docs` o `chore` se abre una rama corta desde `main` actualizado:
+  - `feat/<nombre-corto>` (funcionalidad nueva), `fix/<nombre-corto>` (corrección de bug), `refactor/<nombre-corto>` (reorganización/calidad del código sin cambiar el comportamiento externo ni los ajustes), `docs/<nombre-corto>` (solo documentación) o `chore/<nombre-corto>` (herramientas, dependencias, CI).
+  - En un `refactor/` la interfaz, los ajustes guardados en `storage` y la red deben comportarse igual, y los tests existentes deben seguir pasando.
   - La rama debe vivir poco (horas, como mucho pocos días), con cambios pequeños y enfocados. Si surge un rebase necesario con `main`, se actualiza la rama antes de mergear.
 - Cada cambio entra a `main` mediante **Pull Request en GitHub** y solo cuando:
   - `npm run check` pasa en local y el check de CI **`verify`** está en verde en GitHub.
@@ -69,7 +70,7 @@ En este proyecto se trabaja con **trunk-based development** con ramas de vida mu
   - `patch`: correcciones sin cambio de interfaz ni permisos.
   - `minor`: nueva funcionalidad compatible (p. ej. nombre del saludo o nueva previsión horaria).
   - `major`: cambios incompatibles de formato de ajustes sin migración, eliminación de funciones o cambios de permisos relevantes.
-- **Cada versión publicada tiene su tag `vX.Y.Z`** y el tag debe apuntar a un commit que ya está en `main` (idealmente al merge commit de la PR de release). El `vX.Y.Z` (sin la `v`) **debe coincidir exactamente** con `"version"` de `package.json` (el workflow de Release lo comprueba y falla si no coincide).
+- **Cada versión publicada tiene su tag `vX.Y.Z`** y el tag debe apuntar a un commit que ya está en `main` (idealmente al merge commit de la PR de release). Las PR que solo tocan documentación o tooling interno (`docs/`, `chore/` que no afecta al paquete) no requieren subir versión ni crear tag nuevo; los `refactor/` que cambian el código empaquetado en `src/` sí deben entrar en la siguiente release etiquetada que se publique (con entrada en `CHANGELOG.md`). El `vX.Y.Z` (sin la `v`) **debe coincidir exactamente** con `"version"` de `package.json` (el workflow de Release lo comprueba y falla si no coincide).
 - Proceso estándar de release (respeta `main` protegida):
   1. Crear rama corta `chore/release-X.Y.Z` desde `main`.
   2. Subir `"version"` en `package.json` (y `package-lock.json` ejecutando `npm install --package-lock-only --ignore-scripts` o `npm version X.Y.Z --no-git-tag-version` dentro de la rama) y actualizar `CHANGELOG.md` moviendo la entrada `[Unreleased]` a la versión correspondiente con la fecha del día.
