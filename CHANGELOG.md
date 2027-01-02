@@ -6,7 +6,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 Formato: los cambios ya publicados quedan bajo su versión y tag correspondiente (`vX.Y.Z`).
 
-## [Unreleased]
+## [1.1.1] - 2027-01-02
 
 ### Cambiado
 - El build elimina todos los comentarios de JS, CSS y HTML de `dist/` y de los `.zip` publicados (sin minificar ni compilar), y la norma del proyecto pasa a prohibir comentarios en el código fuente.

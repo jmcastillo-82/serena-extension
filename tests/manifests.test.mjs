@@ -30,7 +30,7 @@ test("buildTarget genera carpeta y zip válido con estructura raíz correcta", (
     assert.ok(fs.existsSync(path.join(res.targetDir, "newtab.html")));
     assert.ok(fs.existsSync(path.join(res.targetDir, "manifest.json")));
     assert.ok(!fs.existsSync(path.join(res.targetDir, "tests")));
-    assert.ok(res.zipPath.endsWith("serena-firefox-1.1.0.zip"));
+    assert.ok(res.zipPath.endsWith(`serena-firefox-${res.manifest.version}.zip`));
 
     const zip = fs.readFileSync(res.zipPath);
     assert.equal(zip.readUInt32LE(0), 0x04034b50);
