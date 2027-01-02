@@ -17,7 +17,7 @@ Extensión de nueva pestaña minimalista inspirada en Momentum. Pilares:
    - Pocos elementos y sin ruido: interfaz limpia (iconos de las esquinas sin fondo a 5px, panel de ajustes y de tiempo despejados). No añadir widgets, noticias, barra de búsqueda, listas de tareas ni notificaciones salvo petición explícita del usuario.
 
 3. **Cero dependencias de producción y cero bundler**
-   - `src/` contiene JavaScript ES modules, HTML y CSS directos y auditables. `scripts/build.mjs` copia `src/` tal cual y fusiona el manifiesto; **no introducir webpack, Vite, Rollup, TypeScript compilado, minificadores ni código remoto** (Mozilla AMO los complica y rompen la trazabilidad directa).
+   - `src/` contiene JavaScript ES modules, HTML y CSS directos y auditables. `scripts/build.mjs` copia `src/` eliminando los comentarios (sin minificar ni compilar) y fusiona el manifiesto; **no introducir webpack, Vite, Rollup, TypeScript compilado, minificadores ni código remoto** (Mozilla AMO los complica y rompen la trazabilidad directa).
    - Los tests usan únicamente `node --test` y `node:assert` integrados en Node. DevDependency única: `web-ext` para validación oficial.
 
 ## 2. Estructura del monorepo multi-navegador
@@ -26,7 +26,7 @@ Extensión de nueva pestaña minimalista inspirada en Momentum. Pilares:
 - `src/js/api.js`: acceso al almacenamiento mediante `api.storage` (`globalThis.browser || globalThis.chrome`). En módulos compartidos usar siempre `api.storage`, no `browser.storage` ni `chrome.storage` directos, salvo en el propio adaptador o en código exclusivamente de una plataforma.
 - `manifests/base.json`: campos comunes de `manifest.json` (sin `version`: la versión sale de `package.json`).
 - `manifests/<navegador>.json`: overlays por objetivo (`firefox.json`, `chrome.json`). El merge en `scripts/build.mjs` es superficial por clave de primer nivel. Para añadir un navegador: crear overlay, añadir su nombre a `DEFAULT_TARGETS` en `scripts/build.mjs` y documentarlo en `README.md`.
-- `scripts/build.mjs`: genera `dist/<navegador>/` y `dist/serena-<navegador>-<version>.zip` sin dependencias externas de zip. `dist/` está ignorada por git (no se commitea).
+- `scripts/build.mjs`: genera `dist/<navegador>/` y `dist/serena-<navegador>-<version>.zip` sin dependencias externas de zip, eliminando previamente los comentarios de JS, CSS y HTML (mediante `scripts/strip-comments.mjs`) sin tocar `src/`. `dist/` está ignorada por git (no se commitea).
 - `docs/privacy.html`: política web bilingüe para GitHub Pages (`/docs`). Nunca incluirla en el paquete de la extensión.
 - Nunca subir a git capturas sueltas de la raíz ni claves personales (las `*.png` de la raíz están ignoradas con `/*.png` en `.gitignore`).
 
@@ -38,7 +38,7 @@ Extensión de nueva pestaña minimalista inspirada en Momentum. Pilares:
   - `npm test` — tests unitarios con `node --test`.
   - `npm run lint` — build Firefox y validación oficial Mozilla.
   - `npm run build` — genera carpetas y `.zip` de Firefox y Chrome en `dist/`.
-- Mantener los comentarios del código al mínimo y en coherencia con el código existente; no dejar scripts de depuración ni código muerto.
+- **Cero comentarios en el código fuente**: jamás incluir comentarios (`//`, `/* */`, JSDoc, `<!-- -->` en HTML, `/* */` en CSS) en `src/` ni en scripts/tests del proyecto, especialmente en frontend. Los comentarios no hacen falta: el código debe ser suficientemente explícito y autoexplicativo (nombres claros, funciones pequeñas); las explicaciones o decisiones van en la documentación (`README.md`, `AGENTS.md`, etc.), nunca en comentarios. Como garantía adicional, `scripts/build.mjs` elimina en fase build todos los comentarios de los artefactos en `dist/` y en los `.zip` publicados, sin minificar ni compilar para no romper la auditoría directa en AMO. No dejar scripts de depuración ni código muerto.
 - Lógica pura nueva (formatos, cálculos, selección) en funciones pequeñas testeables desde `node --test` (ver ejemplos en `src/js/greeting.js` y `tests/`).
 
 ## 4. Reglas funcionales específicas ya acordadas (no regresionar sin pedirlo)

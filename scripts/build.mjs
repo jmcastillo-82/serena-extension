@@ -2,8 +2,30 @@ import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
 import { fileURLToPath } from "node:url";
+import { stripCodeComments } from "./strip-comments.mjs";
 
 export const DEFAULT_TARGETS = ["firefox", "chrome"];
+
+const COMMENTABLE_EXTENSIONS = new Set([".js", ".mjs", ".css", ".html"]);
+
+export function copySourceWithoutComments(srcDir, destDir) {
+  fs.mkdirSync(destDir, { recursive: true });
+  for (const entry of fs.readdirSync(srcDir, { withFileTypes: true })) {
+    const srcPath = path.join(srcDir, entry.name);
+    const destPath = path.join(destDir, entry.name);
+    if (entry.isDirectory()) {
+      copySourceWithoutComments(srcPath, destPath);
+    } else if (entry.isFile()) {
+      const ext = path.extname(entry.name).toLowerCase();
+      if (COMMENTABLE_EXTENSIONS.has(ext)) {
+        const clean = stripCodeComments(fs.readFileSync(srcPath, "utf8"), ext);
+        fs.writeFileSync(destPath, clean, "utf8");
+      } else {
+        fs.copyFileSync(srcPath, destPath);
+      }
+    }
+  }
+}
 
 export function mergeManifest(base, overlay) {
   return { ...base, ...overlay };
@@ -137,7 +159,7 @@ export function buildTarget(target, rootDir) {
 
   fs.rmSync(targetDir, { recursive: true, force: true });
   fs.mkdirSync(distDir, { recursive: true });
-  fs.cpSync(path.join(rootDir, "src"), targetDir, { recursive: true });
+  copySourceWithoutComments(path.join(rootDir, "src"), targetDir);
   fs.writeFileSync(path.join(targetDir, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
 
   const zipName = `serena-${target}-${manifest.version}.zip`;
