@@ -79,7 +79,8 @@ serena-extension/
 │   ├── firefox.json            # Overlay específico de Firefox (gecko.id, data_collection_permissions…)
 │   └── chrome.json             # Overlay específico de Chrome / Chromium
 ├── scripts/
-│   └── build.mjs               # Fusiona base + overlay, copia src/ a dist/ y genera los .zip (sin deps extra)
+│   ├── build.mjs               # Fusiona base + overlay, copia src/ sin comentarios a dist/ y genera los .zip
+│   └── strip-comments.mjs      # Elimina comentarios de JS/CSS/HTML en build (sin minificar) (sin deps extra)
 ├── tests/                      # Tests unitarios con node --test (sin dependencias externas)
 ├── docs/
 │   └── privacy.html            # Página estática lista para GitHub Pages (/docs)

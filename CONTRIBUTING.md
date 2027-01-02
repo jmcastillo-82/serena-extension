@@ -4,7 +4,7 @@ Gracias por tu interés en contribuir a **Serena**. Para mantener el proyecto co
 
 1. **Privacidad absoluta**: cero telemetría, analítica, rastreadores, servidores propios que reciban datos de usuarios, cookies de terceros ni permisos amplios innecesarios (`<all_urls>`, lectura de historial, etc.).
 2. **Utilidad minimalista**: cada función debe aportar valor claro en la nueva pestaña sin convertirla en un escritorio recargado. Evitemos «feature creep».
-3. **Sin dependencias de producción ni código remoto**: la extensión debe seguir siendo JavaScript/CSS/HTML directamente auditable por Mozilla AMO y por cualquier persona (`src/` se empaqueta tal cual, sin bundlers ni minificadores).
+3. **Sin dependencias de producción ni código remoto**: la extensión debe seguir siendo JavaScript/CSS/HTML directamente auditable por Mozilla AMO y por cualquier persona (`src/` se empaqueta sin bundlers ni minificadores, únicamente eliminando los comentarios en el build). No se incluyen comentarios en el código fuente: el código debe ser explícito y autoexplicativo.
 
 ## Puesta en marcha
 
